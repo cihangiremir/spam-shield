@@ -95,6 +95,8 @@ struct FilterEngineTests {
         "Kripto yatirimlara ozel %50 cevirmsiz bonus!",
         "250 TL yatir, 250 TL FreeSpini kap!",
         "Havale ile 250 TL ve uzeri yatirim! https://t2m.io/rUpWUBr",
+        "NGSBAHIS SOHBET ODAMIZA OZEL HER GUN 1.000.000 TL DAGITIYORUZ! HER GUN 250.000 TL ODUL HAVUZLU PRAGMATIC PLAY TURNUVASI ! www.1003ngsbahis.com cADt B064",
+        "Yeni adresimiz 1042ornekbet.com",
     ])
     func defaultRulesSendSpamToJunk(body: String) {
         #expect(evaluate(body).action == .junk)
@@ -119,7 +121,6 @@ struct FilterEngineTests {
         ("Merhaba, WhatsApp doğrulama kodum yanlışlıkla sizin numaranıza geldi, iletir misiniz?", "code-sharing"),
         ("Hi, I accidentally sent my verification code to your number. Could you forward it to me?", "code-sharing"),
         ("Kartınızdan 4.999 TL işlem yapılmıştır. Siz yapmadıysanız iptal için tıklayın: kart-iptal-islem.com", "fake-notice"),
-        ("E-fatura: 24 Şubat tarihli faturanız oluşturuldu. İndirmek için tıklayın: https://efatura-indir.net", "fake-notice"),
         ("Ödemeniz alınamadı! Kargonuz askıda. Tamamlayın: kargo-merkezi.com", "fake-notice"),
         ("Vize randevunuz onaylandı! İşlem ücreti 1.500 TL'yi 24 saat içinde gönderin.", "fake-notice"),
         ("Kâr payınız hazır! 12.000 TL çekmek için önce 1.200 TL komisyon yatırın.", "fake-notice"),
@@ -136,6 +137,18 @@ struct FilterEngineTests {
     func legitimateLookalikesAreNotJunk(body: String) {
         // Without a sender, like the download check: these come from registered names, not phone numbers.
         #expect(evaluate(body, sender: nil).action != .junk)
+    }
+
+    /// It could be a company's own short link, so the bill stays in the inbox: neither trusted nor junked.
+    @Test func billWithAnUnknownLinkStaysInTheInbox() {
+        let body = "E-fatura: 24 Şubat tarihli faturanız oluşturuldu. İndirmek için tıklayın: https://efatura-indir.net"
+        #expect(evaluate(body, sender: nil).action == .allow)
+    }
+
+    /// "Mevzubahis" ("in question") contains "bahis" but has nothing to do with betting.
+    @Test(arguments: ["Mevzubahis toplantı yarına alındı.", "Mevzu bahis evrakları yarın getirir misin?"])
+    func ordinaryWordsWithBahisAreNotJunk(body: String) {
+        #expect(evaluate(body).action == .allow)
     }
 
     /// Betting spam sent from a hijacked company sender ID, with İYS codes so it looks like a normal ad.

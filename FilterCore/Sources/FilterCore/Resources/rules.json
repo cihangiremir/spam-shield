@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "fragments": {
     "suspiciousTLDs": "store|site|vip|live|online|icu|top|click|link|sbs|cfd|shop|support|help|info|art|xyz|buzz|club|bond|rest|cyou|monster|lol|quest|website|space|fun|pw|tk|ml|ga|cf|gq",
     "nonWordTLDs": "icu|sbs|cfd|xyz|cyou|buzz|pw|tk|ml|ga|cf|gq",
@@ -7,10 +7,11 @@
     "nonTurkishLink": "(?<![a-z0-9.-])(https?://)?([a-z0-9-]+\\.)+(?!tr(?![a-z0-9-]))[a-z]{2,}(?![a-z0-9-])(?!\\.[a-z0-9])",
     "optOut": "\\b(ret|iptal|smsiptal|izinsiz)\\b'?( [a-z0-9]+){0,3} yaz\\w*.{0,30}\\b\\d{4}\\b|\\b\\d{4}\\b.{0,30}\\b(ret|iptal)\\b( [a-z0-9]+){0,3} yaz",
     "phoneNumber": "(\\+|00)?\\d{10,}",
-    "courierDomains": "yurticikargo\\.com|araskargo\\.com|aras\\.la|mngkargo\\.com|suratkargo\\.com|hepsijet\\.com|kolaygelsin\\.com|sendeo\\.com|ups\\.com|dhl\\.com|fedex\\.com|ty\\.gl",
+    "courierDomains": "hpj\\.im|klyglsn\\.com|mn\\.tc|yurticikargo\\.com|araskargo\\.com|aras\\.la|mngkargo\\.com|suratkargo\\.com|hepsijet\\.com|kolaygelsin\\.com|sendeo\\.com|ups\\.com|dhl\\.com|fedex\\.com|ty\\.gl",
     "noticeDomains": "{{courierDomains}}|hepsiburada\\.com|trendyol\\.com|pttavm\\.com|akbank\\.com|garantibbva\\.com|garanti\\.com|ziraatbank\\.com|isbank\\.com|maximum\\.com|yapikredi\\.com|worldcard\\.com|vakifbank\\.com|halkbank\\.com|denizbank\\.com|enpara\\.com|turkcell\\.com|trcll\\.im|paycell\\.com|vodafone\\.com|vodafone\\.net|vftr\\.co|turktelekom\\.com",
     "hostEnd": "(?!\\.?[a-z0-9-])",
     "notTrHost": "(?![a-z0-9.-]*\\.tr{{hostEnd}})",
+    "clickUnknownLink": "\\b(tiklayin|tiklayiniz|tamamlayin|tamamlayiniz)\\b\\W{0,5}{{linkStart}}(?!(www\\.)?([a-z0-9-]+\\.)*({{noticeDomains}}){{hostEnd}}){{notTrHost}}",
     "bareTLDs": "com|net|org|biz|info|co|io|app|{{nonWordTLDs}}",
     "linkStart": "(?:https?://(?:www\\.)?|(?<![a-z0-9.@/-])www\\.|(?<![a-z0-9.@/-])(?=[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.(?:{{bareTLDs}}){{hostEnd}}))"
   },
@@ -26,9 +27,9 @@
           "details": "Betting, casino and \"free trial bonus\" ads."
         }
       },
-      "note": "Betting spam avoids \"bonus\" with wording like \"deneme hediye\" or \"yatirim sartsiz anlik cekim\". A bare \"%10 bonus\" is left out: it is also how Garanti BBVA Bonus card campaigns read. Free spins come as \"25Spn\"; a bare \"spin\" or \"FS\" needs \"hediye\" or \"bedava\" next to it. Sites rotate numbered domains (betvakti414.com, vaycasino1042.com) and write \"B0nus\" or \"cevirmsiz\". \"Her gole hediye\" is left out: carriers run match campaigns like that too.",
+      "note": "Betting spam avoids \"bonus\" with wording like \"deneme hediye\" or \"yatirim sartsiz anlik cekim\". A bare \"%10 bonus\" is left out: it is also how Garanti BBVA Bonus card campaigns read. Free spins come as \"25Spn\"; a bare \"spin\" or \"FS\" needs \"hediye\" or \"bedava\" next to it. Sites rotate numbered domains (betvakti414.com, vaycasino1042.com, 1003ngsbahis.com), glue \"bahis\" to their name (\"NGSBAHIS\"; \"mevzubahis\" is an ordinary word) and write \"B0nus\" or \"cevirmsiz\". \"Her gole hediye\" is left out: carriers run match campaigns like that too.",
       "matchType": "regex",
-      "pattern": "\\b(bahis|\\w*casino\\w*|kumarhane|rulet|freespin\\w*|free spin\\w*|freebet|b0nus\\w*|deneme (bonus\\w*|hediye\\w*)|yatirim bonusu|kayip bonusu|hos ?geldin bonusu|cevi?ri?msiz\\w*|cevrim ?sartsiz|yatirim ?sartsiz|sartsiz (bonus|hediye|cekim)\\w*|anlik cekim|canli bahis|bedava bahis|\\d+ ?spn|\\d+ ?(spin|fs) (hediye|bedava)\\w*|hediye\\w* \\d+ ?fs|[a-z]*(bet|bahis)[a-z]*\\d+(\\.({{linkTLDs}})|com)(?![a-z0-9-]))\\b",
+      "pattern": "\\b((?!mevzubahis)(?<!mevzu )\\w*bahis\\w*|pragmatic play|\\d+[a-z]*bet\\.({{linkTLDs}})(?![a-z0-9-])|\\w*casino\\w*|kumarhane|rulet|freespin\\w*|free spin\\w*|freebet|b0nus\\w*|deneme (bonus\\w*|hediye\\w*)|yatirim bonusu|kayip bonusu|hos ?geldin bonusu|cevi?ri?msiz\\w*|cevrim ?sartsiz|yatirim ?sartsiz|sartsiz (bonus|hediye|cekim)\\w*|anlik cekim|canli bahis|bedava bahis|\\d+ ?spn|\\d+ ?(spin|fs) (hediye|bedava)\\w*|hediye\\w* \\d+ ?fs|[a-z]*(bet|bahis)[a-z]*\\d+(\\.({{linkTLDs}})|com)(?![a-z0-9-]))\\b",
       "action": "junk"
     },
     {
@@ -62,7 +63,7 @@
       "note": "\"Hak kazandiniz\" is left out: bank draws say \"cekilise katilmaya hak kazandiniz\". A message with opt-out info (optOut) is left to Promotions.",
       "matchType": "regex",
       "pattern": "(tebrikler.{0,40}(?<!hak )(kazandi|kazanan)|hediye\\w* (tanimlandi|hazir(\\b|dir|landi)|sizi bekliyor)|cekilis\\w*.{0,30}(?<!hak )kazandi|odul\\w* (talep|almak icin))",
-      "unlessPattern": "{{optOut}}",
+      "unlessPattern": "{{optOut}}|\\bkartiniza yuklen(di|mistir)\\b",
       "action": "junk"
     },
     {
@@ -144,6 +145,7 @@
       "note": "Cheap TLDs that real Turkish banks, carriers and shops don't use. Many of them are also words, so \"Ödemeniz alındı.Online işlemler\" (a missing space) must not count: a word-like TLD needs a link sign (http, www, a path) or a hyphen/digit in the domain. \"www.\" only starts a link where no domain is in progress and the part before the first digit or hyphen is letters only: otherwise the regex engine retries every position and 20,000 characters of \"www.\" or \"a1\" took seconds.",
       "matchType": "regex",
       "pattern": "(https?://|(?<![a-z0-9.-])www\\.)[a-z0-9.-]*\\.({{suspiciousTLDs}})(?![a-z0-9-])|[a-z0-9-]\\.({{suspiciousTLDs}})/|[a-z0-9-]\\.({{nonWordTLDs}})(?![a-z0-9-])|(?<![a-z0-9-])[a-z]*[0-9-][a-z0-9-]*\\.({{suspiciousTLDs}})(?![a-z0-9-])",
+      "unlessPattern": "\\.go\\.link/",
       "action": "junk"
     },
     {
@@ -231,16 +233,16 @@
       "id": "fake-notice",
       "name": "Sahte kart, fatura veya kargo bildirimi",
       "category": "scam",
-      "details": "Kart harcaması, fatura ya da kargo bildirimi gibi görünüp tanınmayan bir linke tıklatan veya bir şey almak için önce ücret yatırtan mesajlar. Gerçek bildirimler bankanın, operatörün ya da kargo firmasının kendi sitesine yönlendirir.",
+      "details": "Kart, ödeme ya da kargo bildirimi gibi görünüp bir sorun olduğunu söyleyerek tanınmayan bir linke tıklatan veya bir şey almak için önce ücret yatırtan mesajlar. Gerçek bildirimler bankanın, operatörün ya da kargo firmasının kendi sitesine yönlendirir.",
       "translations": {
         "en": {
           "name": "Fake card, bill or delivery notices",
-          "details": "Messages that look like a card charge, bill or delivery notice but have you click an unknown link, or ask for a fee before you get something. Real notices link to the bank's, carrier's or courier's own site."
+          "details": "Messages that look like a card, payment or delivery notice, claim there is a problem and have you click an unknown link, or ask for a fee before you get something. Real notices link to the bank's, carrier's or courier's own site."
         }
       },
-      "note": "Without this, the Transactions rules (card-activity, bill, delivery-info) file these as notices when they come from a registered sender name. The click has to lead straight to the link (\"iptal icin tiklayin: kart-iptal.com\"), and .tr links and the domains in noticeDomains (the brands brand-link knows) are left alone, like the Aras sample's \"Adres teyidi icin tiklayin: https://aras.la/...\". Campaigns with opt-out info or a Mersis number (\"almak istemiyorsaniz tiklayin http://izn.im/...\") are left to the campaign rules.",
+      "note": "Without this, the Transactions rules (card-activity, bill, delivery-info) file these as notices when they come from a registered sender name. Needs a claimed problem (\"siz yapmadiysaniz\", \"odemeniz alinamadi\") and a click straight to a link outside noticeDomains (clickUnknownLink): companies keep adding short links of their own, and a click alone junked real hepsiJET delivery codes. A bill with such a link isn't junked, the bill rule just leaves it in the inbox. Campaigns with opt-out info or a Mersis number are left to the campaign rules.",
       "matchType": "regex",
-      "pattern": "^(?=.*\\b(kartiniz\\w*|hesabiniz\\w*|fatura\\w*|ekstre\\w*|kargo\\w*|gonderi(?!n\\b)\\w*|paket\\w*|teslimat\\w*|siparis\\w*|odemeniz)\\b)(?=.*\\b(tiklayin|tiklayiniz|tamamlayin|tamamlayiniz)\\b\\W{0,5}{{linkStart}}(?!(www\\.)?([a-z0-9-]+\\.)*({{noticeDomains}}){{hostEnd}}){{notTrHost}})|\\b(komisyon|islem ucreti|kurye ucreti|gumruk ucreti|teslimat ucreti)\\w*.{0,40}\\b(yatirin|yatiriniz|gonderin|gonderiniz)\\b",
+      "pattern": "^(?=.*\\b(yapmadiysaniz|ait degilse|bilginiz disinda|alinamadi|odenmedi|askida|askiya|bloke\\w*|iptal (etmek )?icin)\\b)(?=.*{{clickUnknownLink}})|\\b(komisyon|islem ucreti|kurye ucreti|gumruk ucreti|teslimat ucreti)\\w*.{0,40}\\b(yatirin|yatiriniz|gonderin|gonderiniz)\\b",
       "unlessPattern": "{{optOut}}|\\bmersis\\b|istemiyorsaniz tikla",
       "action": "junk"
     },
@@ -371,6 +373,7 @@
       "note": "Registered senders must say how to opt out; none of the spam in a real Messages junk folder did, so the explicit \"RET/IPTAL ... yazip 1234\" instruction (optOut) exempts a message from the stricter rules. It isn't a Promotions marker itself: OTP and card alerts also say \"IPTAL yazip\". \"IYS\" counts for Promotions only: betting spam copies it. The \"B0xx\" code at the end isn't a marker: delivery, card and OTP messages carry it too.",
       "matchType": "regex",
       "pattern": "\\bret\\b.{0,40}\\b\\d{4}\\b|\\bmersis\\b|\\biys\\b|(sms|mesaj) (almamak|listeden cikmak) icin",
+      "unlessPattern": "itibar etmeyin|ucuncu (kisi|sahis)|3\\. sahis|kimseyle paylas|bildirmek isteriz|bilgilendirme amacli|bilgileriniz\\b.{0,30}\\bguncellen(di|mistir)",
       "action": "promotion"
     },
     {
@@ -387,7 +390,7 @@
       "note": "Discount codes look like OTPs (\"indirim kodunuz: CS1202\", \"firsat kodu: 20020\", \"indirim icin sifreniz 0000\"); a transaction beats a promotion, so they would leave Promotions. A code word right after indirim/firsat/kupon/kampanya/promosyon doesn't count, nor digits glued to letters.",
       "matchType": "regex",
       "senderPattern": "^(?!{{phoneNumber}}$)",
-      "pattern": "((dogrulama|onay|aktivasyon|guvenlik|giris|tek kullanimlik) ?(kodu|kodunuz|sifre|sifreniz|sifresi)|verification code|\\b(code|kod|kodu|kodunuz|sifreniz)\\b\\D{0,20}(?<![a-z0-9])\\d{4,8}\\b|\\b\\d{4,8} (sifresi|kodu) ile)",
+      "pattern": "((dogrulama|onay|aktivasyon|guvenlik|giris|tek kullanimlik) ?(kodu|kodunuz|sifre|sifreniz|sifresi|parola\\w*)|\\bpin: ?\\d{4,8}\\b|verification code|\\b(code|kod|kodu|kodunuz|sifreniz)\\b\\D{0,20}(?<![a-z0-9])\\d{4,8}\\b|\\b\\d{4,8} (sifresi|kodu) ile)",
       "unlessPattern": "\\b(indirim|firsat|kupon|kampanya|promosyon)\\w*( icin| ozel)? (kod|sifre)",
       "action": "transaction"
     },
@@ -405,7 +408,7 @@
       "note": "Companies send from a registered name; a phone number writing like a courier gets no Transactions trust (see phone-lure).",
       "matchType": "regex",
       "senderPattern": "^(?!{{phoneNumber}}$)",
-      "pattern": "kargoya verildi|(kargo|gonderi|siparis|paket)\\w*.{0,60}(teslim (edil(di|mistir|ecek\\w*)|ettik|alin(di|mistir)|alabilirsiniz)|teslimat kod|dagitima cik(ti|mistir|ar\\w*)|yola cik(ti|mistir)|sube\\w* ulas)",
+      "pattern": "kargoya verildi|teslimat tercihlerinizi|\\bteslimat kodu ile\\b|\\bgonderinizi\\b.{0,30}\\bteslim edecegiz\\b|\\bsiparis(iniz|inizdeki)\\b.{0,60}\\b(alindi|alinmistir|hazirlan(di|mistir|iyor))\\b|(kargo|gonderi|siparis|paket)\\w*.{0,60}(teslim (edil(di|mistir|ecek\\w*)|ettik|alin(di|mistir)|alabilirsiniz)|teslimat kod|dagitima cik(ti|mistir|ar\\w*)|yola cik(ti|mistir)|sube\\w* ulas)",
       "action": "transaction"
     },
     {
@@ -421,7 +424,7 @@
       },
       "matchType": "regex",
       "senderPattern": "^(?!{{phoneNumber}}$)",
-      "pattern": "(kartinizla|kartinizdan|hesabinizdan|hesabiniza).{0,80}\\d.{0,10}\\b(tl|try)\\b",
+      "pattern": "(kartinizla|kartinizdan|hesabinizdan|hesabiniza).{0,80}\\d.{0,10}\\b(tl|trl|try|usd|eur|gbp|dkk)\\b|\\b(kartinizla|kartiniz ile)\\b.{0,60}\\d ?(tl|trl|try|usd|eur|gbp|dkk) tutarinda (islem|harcama)|\\bkartiniza\\b.{0,60}\\biade (gelmis|yapilmis|edilmis)tir|\\bisleminizden \\d+ ?tl bonus kazandiniz|\\bbonus kartiniza yuklen(di|mistir)\\b",
       "action": "transaction"
     },
     {
@@ -438,7 +441,8 @@
       "note": "Campaigns about bills (\"otomatik fatura talimatina bonus\", \"son gun\") name no due date; a real bill names one together with the amount.",
       "matchType": "regex",
       "senderPattern": "^(?!{{phoneNumber}}$)",
-      "pattern": "^(?=.*\\b(fatura|ekstre)\\w*)(?=.*\\bson odeme)(?=.*\\d ?(tl|try)\\b)|\\bfatura(niz|si)\\b.{0,40}\\b(kesil|olus)(di|mistir|tu|mustur|turul\\w*)\\b",
+      "pattern": "^(?=.*\\b(fatura|ekstre)\\w*)(?=.*\\bson odeme)(?=.*\\d ?(tl|try)\\b)|\\btaksit (odeme tarih|tutar)\\w*.{0,60}\\d ?(tl|try)\\b|\\be-?arsiv fatura\\w*.{0,80}\\bulasabilirsiniz\\b|\\bfatura(niz|si)\\b.{0,40}\\b(kesil|olus)(di|mistir|tu|mustur|turul\\w*)\\b",
+      "unlessPattern": "{{clickUnknownLink}}",
       "action": "transaction"
     },
     {
@@ -459,6 +463,23 @@
       "action": "transaction"
     },
     {
+      "id": "account-notice",
+      "name": "Paket, araç ve üyelik bildirimleri",
+      "category": "sorting",
+      "details": "Kalan ya da biten internet hakkın, araç muayenesi ve egzoz ölçümü sonuçları, talebinle güncellenen üyelik bilgileri.",
+      "translations": {
+        "en": {
+          "name": "Data, vehicle and membership notices",
+          "details": "Data allowance left or used up, vehicle inspection and emission results, membership details updated at your request."
+        }
+      },
+      "note": "The learning filter mistakes these for campaigns: they share words like \"hediye internet\". A gift package being added (\"hattiniza tanimlanmistir\") is left out, operators mix it with ads.",
+      "matchType": "regex",
+      "senderPattern": "^(?!{{phoneNumber}}$)",
+      "pattern": "\\binternet hakki(niz|nizdan)\\b.{0,30}\\b(kaldi|bitmistir|bitti|dolmustur)\\b|\\bplakali arac\\w*.{0,40}\\b(muayene|egzoz)\\w*.{0,80}\\b(onaylan|sonuclan)(di|mistir)\\b|\\btalebiniz uzerine\\b.{0,30}\\bbilgileriniz\\b.{0,30}\\bguncellen(di|mistir)\\b",
+      "action": "transaction"
+    },
+    {
       "id": "payment",
       "name": "Ödeme onayları",
       "category": "sorting",
@@ -472,7 +493,7 @@
       "note": "Only finished verbs count, so scams saying the payment failed (\"alinamamistir\", \"basarisiz\", \"onaylanmamistir\") don't get in.",
       "matchType": "regex",
       "senderPattern": "^(?!{{phoneNumber}}$)",
-      "pattern": "\\bodeme(niz|si)\\b.{0,60}(alin(di|mistir)\\b|gerceklesti\\b|gerceklesmistir|basari(yla|li)\\b|onaylan(di|mistir)\\b|tamamlan(di|mistir)\\b)|\\btahsil edil(di|mistir)\\b",
+      "pattern": "\\b(fast|eft|havale|para transferi)\\b.{0,100}\\b(aktarildi|aktarilmistir|gerceklesti|gerceklesmistir|gerceklestirdik|gecmistir|ulasmistir)\\b|\\bodeme(niz|si)\\b.{0,60}(alin(di|mistir)\\b|gerceklesti\\b|gerceklesmistir|basari(yla|li)\\b|onaylan(di|mistir)\\b|tamamlan(di|mistir)\\b)|\\btahsil edil(di|mistir)\\b",
       "action": "transaction"
     }
   ]

@@ -56,15 +56,16 @@ struct TrainingDataTests {
 
     /// Limits at today's counts: a rise means a rule started misfiling real messages. Lower them when a rule improves.
     /// The campaigns still in Transactions are card campaigns ("kartınızla 150 TL ve üzeri alımınıza puan");
-    /// the ones in Junk are mostly older campaigns whose opt-out is a short link ("SMS iptali için http://j.mp/...").
+    /// the ones in Junk are mostly older campaigns whose opt-out is a short link ("SMS iptali için http://j.mp/...")
+    /// and two charity appeals with a bit.ly link.
     @Test func campaignsStayOutOfTransactionsAndJunk() {
         #expect(count("promotion", .transaction) <= 8, "\(Self.printedTable)")
-        #expect(count("promotion", .junk) <= 344, "\(Self.printedTable)")
+        #expect(count("promotion", .junk) <= 346, "\(Self.printedTable)")
     }
 
     /// Few of the `ds-spam` messages (sex pills, paid subscriptions, call-this-number prizes) have a rule yet.
     @Test func spamIsCaught() {
-        #expect(count("junk", .junk) >= 240, "\(Self.printedTable)")
+        #expect(count("junk", .junk) >= 247, "\(Self.printedTable)")
     }
 
     // MARK: Classifier

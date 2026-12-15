@@ -110,6 +110,9 @@ ayrı raporlanır (`TrainingDataTests` de ikisini ayrı denetler).
 `source` mesajın nereden geldiğini söyler:
 
 - `mac-junk`: Gereksiz klasörüne düşmüş Türkçe spam SMS'ler, geliş sırasıyla.
+- `mac-sms`: Kasım-Aralık 2026'da gelen güncel SMS'ler (çoğu banka, kargo ve operatör bildirimi). İsimler, banka adları,
+  plaka, sipariş ve takip numaraları, kişisel linkler, tutarlar ve tarihler değiştirildi; birbirinin neredeyse aynısı
+  olanların biri tutuldu.
 - `ds-commercial`, `ds-betting`, `ds-spam`, `ds-personal`: [Turkish SMS Collection](https://www.kaggle.com/datasets/onurkarasoy/turkish-sms-collection)
   (Karasoy ve Ballı, 2021) ve [turkishSMS-ds](https://huggingface.co/datasets/akuysal/turkishSMS-ds) (Uysal ve diğerleri, 2013).
   Bu setlerdeki "spam" mesajların çoğu bilinen markaların kampanyaları olduğu için `promotion` sayıldı (`ds-commercial`);
